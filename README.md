@@ -68,6 +68,25 @@ Les noms d'entités dans `lovelace/ui-lovelace.yaml` sont des placeholders :
 | `person.nicolas` | tes personnes |
 | `script.veille`, `script.cor_de_guerre` | scènes/scripts |
 
+## Synchronisation automatique vers Home Assistant
+
+Au lieu de copier les fichiers à la main, lance le script de sync dans le terminal de HA
+(addon **Advanced SSH & Web Terminal** ou terminal de **Studio Code Server** — `git` requis) :
+
+```bash
+git clone --depth 1 https://github.com/nicolascorbin0540nc-cmyk/ha-viking-dshboard.git /config/.domus-viking
+sh /config/.domus-viking/sync/install.sh
+```
+
+Le script clone le dépôt dans `/config/.domus-viking`, copie thème, dashboard et automatisation
+aux bons endroits, et t'indique la configuration restante. Pour mettre à jour plus tard :
+
+```bash
+sh /config/.domus-viking/sync/install.sh
+```
+
+Ta vidéo `gardien.mp4` reste dans `/config/www/viking/` (non versionnée) et n'est jamais écrasée.
+
 ## Optionnel — Gardien viking animé (MP4)
 
 Le dashboard contient une carte centrale « ᛗ Gardien » qui joue une vidéo dès qu'une interaction survient.
