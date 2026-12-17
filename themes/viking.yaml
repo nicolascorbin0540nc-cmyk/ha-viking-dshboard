@@ -1,0 +1,78 @@
+viking:
+  # ── Couleurs ─────────────────────────────────────
+  primary-color: "#c9a227"
+  accent-color: "#e8862a"
+  light-primary-color: "#7fd4e8"
+  state-icon-active-color: "#e8862a"
+  state-icon-color: "#c9a227"
+  state-icon-unavailable-color: "#5a5a5a"
+
+  # ── Surfaces ─────────────────────────────────────
+  primary-background-color: "#141518"
+  secondary-background-color: "#1c1e22"
+  card-background-color: "#25282e"
+  ha-card-border-radius: "18px"
+  ha-card-border-color: "rgba(201, 162, 39, 0.35)"
+  ha-card-box-shadow: "0 4px 18px rgba(0, 0, 0, 0.55)"
+  divider-color: "rgba(201, 162, 39, 0.25)"
+
+  # ── Texte ────────────────────────────────────────
+  primary-text-color: "#e8e3d5"
+  secondary-text-color: "#9aa0a8"
+  text-primary-color: "#e8e3d5"
+  disabled-text-color: "#5a5a5a"
+  label-badge-text-color: "#e8e3d5"
+
+  # ── Header / sidebar ─────────────────────────────
+  app-header-background-color: "#1c1e22"
+  app-header-text-color: "#c9a227"
+  app-header-selection-bar-color: "#e8862a"
+  paper-item-icon-color: "#9aa0a8"
+  paper-item-icon-active-color: "#e8862a"
+
+  # ── Switches / sliders ───────────────────────────
+  switch-checked-color: "#e8862a"
+  slider-track-color: "#3a3d43"
+  paper-slider-active-color: "#e8862a"
+  paper-slider-knob-color: "#c9a227"
+
+  # ── Cartes diverses ──────────────────────────────
+  mini-graph-card-fill-color: "rgba(127, 212, 232, 0.15)"
+  mini-graph-card-line-color: "#7fd4e8"
+  mushroom-primary-color: "#e8e3d5"
+  mushroom-accent-color: "#e8862a"
+
+  # ── Fond global (dégradé pierre/glace, sans image) ─
+  lovelace-background: >-
+    radial-gradient(circle at 50% 0%, #33373d 0%, #1e2126 45%, #101114 100%)
+
+  # ── Typo + animations (nécessite card-mod) ───────
+  card-mod-theme: viking
+  card-mod-root-yaml: |
+    .: |
+      ha-app-layout, ha-tabs, paper-tab, .mdc-tab__text-label {
+        font-family: Rajdhani, Orbitron, sans-serif !important;
+        letter-spacing: 1.5px;
+      }
+      @keyframes viking-flicker {
+        0%, 100% { opacity: 1; }
+        42%      { opacity: 0.82; }
+        50%      { opacity: 0.65; }
+        58%      { opacity: 0.9; }
+        73%      { opacity: 0.78; }
+      }
+      @keyframes viking-pulse {
+        0%, 100% { box-shadow: 0 0 0 0 rgba(232, 134, 42, 0.4); }
+        50%      { box-shadow: 0 0 18px 4px rgba(232, 134, 42, 0.35); }
+      }
+    app-header: |
+      .header {
+        border-bottom: 2px solid rgba(201, 162, 39, 0.4) !important;
+        box-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+      }
+  card-mod-card-yaml: |
+    .: |
+      ha-card {
+        font-family: Rajdhani, sans-serif;
+        backdrop-filter: blur(6px);
+      }

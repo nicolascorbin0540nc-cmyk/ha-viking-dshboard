@@ -1,0 +1,306 @@
+title: ᛗ Domus Viking
+
+views:
+  # ════════════════════ SALLE DU TRÔNE ════════════════════
+  - title: Salle du Trône
+    path: hall
+    icon: mdi:shield-crown
+    type: sections
+    max_columns: 4
+    sections:
+      - type: grid
+        cards:
+          # ── Horloge + salutation (HUD) ──
+          - type: custom:mushroom-template-card
+            primary: >-
+              {{ states('sensor.time') }}
+            secondary: >-
+              {% set h = now().hour %}
+              {% if h < 6 %}ᛉ La nuit veille sur la longue maison
+              {% elif h < 12 %}ᚠ Dagr se lève — skiöl !
+              {% elif h < 18 %}ᛏ Les dieux te regardent, agis avec force
+              {% else %}ᛒ Nott approche — que le feu tienne bon{% endif %}
+            icon: mdi:compass
+            icon_color: amber
+            tap_action:
+              action: more-info
+            card_mod:
+              style: |
+                ha-card {
+                  border: 2px solid rgba(201, 162, 39, 0.4);
+                  background: linear-gradient(145deg, #2e3238, #1c1e22);
+                }
+                ha-card * { font-size: 22px; letter-spacing: 2px; }
+
+          # ── Météo du Nord ──
+          - type: weather-forecast
+            entity: weather.maison
+            show_forecast: true
+            forecast_type: daily
+            card_mod:
+              style: |
+                ha-card { border: 1px solid rgba(127, 212, 232, 0.35); }
+
+          # ── Température 24 h ──
+          - type: custom:mini-graph-card
+            entities:
+              - entity: sensor.temperature_interieure
+                name: ᚦ Feu de Salle
+                color: "#e8862a"
+              - entity: sensor.temperature_exterieure
+                name: ᛗ Fjord
+                color: "#7fd4e8"
+            hours_to_show: 24
+            points_per_hour: 4
+            line_width: 2
+            font_size: 70
+            show:
+              fill: fade
+              labels: true
+
+      - type: grid
+        cards:
+          # ── Bouclier (alarme) ──
+          - type: custom:button-card
+            entity: alarm_control_panel.maison
+            name: ᛉ Bouclier
+            icon: mdi:shield-half-full
+            aspect_ratio: 1/1
+            styles:
+              card:
+                - background: linear-gradient(145deg, #2e3238, #1c1e22)
+                - border: 2px solid rgba(201, 162, 39, 0.4)
+                - border-radius: 18px
+              icon:
+                - color: >
+                    [[[ return entity.state === 'armed_away' ? '#7fd4e8'
+                        : entity.state === 'disarmed' ? '#c9a227' : '#ff4444'; ]]]
+                - animation: >
+                    [[[ return entity.state.includes('pending') ? 'viking-pulse 1.5s infinite' : ''; ]]]
+              name:
+                - font-size: 14px
+                - letter-spacing: 2px
+
+          # ── Mode Veille ──
+          - type: custom:button-card
+            entity: script.veille
+            name: ᛉ Veille
+            icon: mdi:candle
+            aspect_ratio: 1/1
+            styles:
+              card:
+                - background: linear-gradient(145deg, #3e2f1c, #1c1e22)
+                - border: 2px solid rgba(201, 162, 39, 0.4)
+                - border-radius: 18px
+              icon:
+                - color: >
+                    [[[ return entity.state === 'on' ? '#e8862a' : '#5a5a5a'; ]]]
+                - animation: >
+                    [[[ return entity.state === 'on' ? 'viking-flicker 2s infinite' : ''; ]]]
+            tap_action:
+              action: toggle
+
+          # ── Cor de guerre (TTS/son) ──
+          - type: custom:button-card
+            entity: script.cor_de_guerre
+            name: ᛚ Cor
+            icon: mdi:trumpet
+            aspect_ratio: 1/1
+            styles:
+              card:
+                - background: linear-gradient(145deg, #2e3238, #1c1e22)
+                - border: 1px solid rgba(201, 162, 39, 0.3)
+                - border-radius: 18px
+            tap_action:
+              action: toggle
+
+      - type: grid
+        cards:
+          # ── Éclairage : le feu central + les torches ──
+          - type: custom:mushroom-light-card
+            entity: light.salon
+            name: ᚠ Feu de Salle
+            icon: mdi:fire
+            show_brightness_control: true
+            show_color_temp_control: true
+            collapsible_controls: true
+            card_mod:
+              style: |
+                ha-card {
+                  border: 2px solid rgba(232, 134, 42, 0.35);
+                }
+          - type: custom:mushroom-light-card
+            entity: light.cuisine
+            name: ᚠ Foyer
+          - type: custom:mushroom-light-card
+            entity: light.couloir
+            name: ᚠ Passage
+
+      - type: grid
+        cards:
+          # ── Guette : portes & fenêtres ──
+          - type: custom:mushroom-template-card
+            entity: binary_sensor.porte_entree
+            primary: ᚱ Porte d'Entrée
+            secondary: >-
+              {{ 'Verrouillée' if is_state('binary_sensor.porte_entree','off') else 'ᚠ OUVERTE !' }}
+            icon: mdi:door-closed-lock
+            icon_color: >-
+              {{ 'green' if is_state('binary_sensor.porte_entree','off') else 'red' }}
+            card_mod:
+              style: |
+                ha-card { border: 1px solid rgba(201, 162, 39, 0.3); }
+          - type: custom:mushroom-template-card
+            entity: binary_sensor.fenetre_salon
+            primary: ᚱ Fenêtre du Salon
+            secondary: >-
+              {{ 'Scellée' if is_state('binary_sensor.fenetre_salon','off') else 'ᚠ OUVERTE !' }}
+            icon: mdi:window-closed
+            icon_color: >-
+              {{ 'green' if is_state('binary_sensor.fenetre_salon','off') else 'red' }}
+
+          # ── Présence ──
+          - type: entity-filter
+            entities:
+              - entity: person.nicolas
+            state_filter:
+              - home
+            card:
+              type: glance
+              title: ᛗ Clans Présents
+
+  # ════════════════════ ÉCLAIRAGE ════════════════════
+  - title: ᚠ Éclairage
+    path: eclairage
+    icon: mdi:fire-circle
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: custom:mushroom-light-card
+            entity: light.salon
+            name: ᚠ Feu de Salle
+            show_brightness_control: true
+            show_color_temp_control: true
+            show_color_control: true
+      - type: grid
+        cards:
+          - type: custom:mushroom-light-card
+            entity: light.cuisine
+            name: ᚠ Foyer
+            show_brightness_control: true
+      - type: grid
+        cards:
+          - type: custom:mushroom-light-card
+            entity: light.chambre
+            name: ᚠ Lit
+            show_brightness_control: true
+          - type: custom:mushroom-light-card
+            entity: light.exterieur
+            name: ᛉ Torches du Mur
+            show_brightness_control: true
+
+  # ════════════════════ CHAUD & FROID ════════════════════
+  - title: ᚦ Chaud & Froid
+    path: chauffage
+    icon: mdi:hearth
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: thermostat
+            entity: climate.thermostat_salon
+            features:
+              - type: climate-hvac-modes
+                hvac_modes: [heat, cool, off]
+          - type: custom:mini-graph-card
+            entities:
+              - sensor.temperature_interieure
+              - sensor.humidite_interieure
+            hours_to_show: 48
+            line_color: "#e8862a"
+
+  # ════════════════════ GUETTE ════════════════════
+  - title: ᚱ Guette
+    path: guette
+    icon: mdi:shield-search
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: picture-glance
+            title: ᛗ Œil de Huginn
+            entities:
+              - entity: binary_sensor.porte_entree
+                icon: mdi:door
+            camera_image: camera.entree
+          - type: glance
+            title: ᚱ Sentinelles
+            columns: 2
+            entities:
+              - binary_sensor.porte_entree
+              - binary_sensor.porte_garage
+              - binary_sensor.fenetre_salon
+
+  # ════════════════════ HYDROMEL (énergie) ════════════════════
+  - title: ᛒ Hydromel
+    path: hydromel
+    icon: mdi:barley
+    type: sections
+    max_columns: 3
+    sections:
+      - type: grid
+        cards:
+          - type: gauge
+            entity: sensor.puissance_instantanee
+            name: ᛒ Tonneau — Puissance
+            needle: true
+            severity:
+              green: 0
+              yellow: 2000
+              red: 4000
+          - type: statistic
+            entity: sensor.energie_journaliere
+            name: ᛒ Hydromel Busé (jour)
+            stat_type: max
+            period:
+              calendar:
+                period: day
+
+  # ════════════════════ RAGNARSÖK (alertes) ════════════════════
+  - title: ᛗ Ragnarsök
+    path: ragnarsok
+    icon: mdi:fire-alert
+    type: sections
+    max_columns: 2
+    sections:
+      - type: grid
+        cards:
+          - type: custom:auto-entities
+            filter:
+              include:
+                - domain: sensor
+                  attributes:
+                    battery_level: "< 20"
+                  options:
+                    type: custom:mushroom-entity-card
+                    icon_color: red
+              exclude: []
+            show_empty: false
+            card:
+              type: glance
+              title: ᛉ Boucliers Fragiles (batteries < 20 %)
+          - type: custom:auto-entities
+            filter:
+              include:
+                - state: unavailable
+                  options:
+                    type: custom:mushroom-entity-card
+                    icon_color: orange
+            show_empty: false
+            card:
+              type: entities
+              title: ᛚ Sentinelles Muettes (indisponibles)
