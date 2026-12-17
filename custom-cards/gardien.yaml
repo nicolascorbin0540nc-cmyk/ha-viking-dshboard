@@ -1,0 +1,59 @@
+# ── ᛗ Gardien viking animé ──────────────────────────────
+# Carte centrale : le MP4 se lit dès que input_boolean.gardien passe à "on".
+#
+# Installation :
+#   1. Copie ta vidéo dans /config/www/viking/gardien.mp4
+#   2. Crée le helper : Paramètres → Appareils et services → Entrées →
+#      "Créer une entrée" → Bouton (input_boolean) → nom : gardien
+#   3. Colle cette carte au centre de ta vue (au-dessus des autres sections)
+#   4. Déclenche le boolean depuis n'importe quelle interaction :
+#      tap_action: { action: call-service, service: input_boolean.turn_on,
+#                    target: { entity_id: input_boolean.gardien } }
+#      (combine-le avec l'action réelle du bouton, ou mets-le en hold_action)
+#
+# Variante plein écran : installe browser_mod (HACS) et appelle
+#   service: browser_mod.popup
+#   data:
+#     title: ᛗ Gardien
+#     card: { type: custom:html-template-card,
+#             content: '<video src="/local/viking/gardien.mp4" autoplay muted
+#                       style="width:100%;border-radius:18px"></video>' }
+#   depuis la même automatisation.
+
+- type: custom:button-card
+  entity: input_boolean.gardien
+  name: ᛗ Gardien
+  icon: mdi:axe
+  aspect_ratio: 1/1
+  custom_fields:
+    video: >
+      [[[
+        if (entity.state !== 'on') return '';
+        return `<video
+          src="/local/viking/gardien.mp4"
+          autoplay muted playsinline
+          style="position:absolute; inset:0; width:100%; height:100%;
+                 object-fit:cover; border-radius:18px; z-index:2;">`;
+      ]]]
+  styles:
+    card:
+      - background: linear-gradient(145deg, #2e3238, #1c1e22)
+      - border: 2px solid rgba(201, 162, 39, 0.4)
+      - border-radius: 18px
+      - position: relative
+      - overflow: hidden
+    icon:
+      - color: >
+          [[[ return entity.state === 'on' ? '#e8862a' : '#c9a227'; ]]]
+      - width: 42px
+      - height: 42px
+    name:
+      - font-size: 14px
+      - letter-spacing: 2px
+      - z-index: 3
+    custom_fields:
+      video:
+        - display: >
+            [[[ return entity.state === 'on' ? 'block' : 'none'; ]]]
+  tap_action:
+    action: toggle

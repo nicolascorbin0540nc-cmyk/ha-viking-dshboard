@@ -1,0 +1,50 @@
+# ── ᛗ Gardien : arrêt automatique de la vidéo ───────────
+# Replace le boolean à "off" 8 s après le déclenchement,
+# ce qui masque le MP4 et rend la carte au repos.
+# Dans configuration.yaml :
+#   automation: !include_dirmerge_named automations
+
+- alias: Gardien — fin de l'animation
+  id: gardien_fin_animation
+  trigger:
+    - platform: state
+      entity_id: input_boolean.gardien
+      to: "on"
+      for: "00:00:08"
+  action:
+    - service: input_boolean.turn_off
+      target:
+        entity_id: input_boolean.gardien
+
+# ── Exemples de déclencheurs "interaction" ──────────────
+# Décommente ceux que tu veux :
+#
+# Une lumière s'allume :
+# - alias: Gardien — lumière allumée
+#   trigger:
+#     - platform: state
+#       entity_id: light.salon
+#       to: "on"
+#   action:
+#     - service: input_boolean.turn_on
+#       target: { entity_id: input_boolean.gardien }
+#
+# Retour à la maison :
+# - alias: Gardien — arrivée
+#   trigger:
+#     - platform: state
+#       entity_id: person.nicolas
+#       to: "home"
+#   action:
+#     - service: input_boolean.turn_on
+#       target: { entity_id: input_boolean.gardien }
+#
+# Déverrouillage de la porte d'entrée :
+# - alias: Gardien — porte ouverte
+#   trigger:
+#     - platform: state
+#       entity_id: binary_sensor.porte_entree
+#       to: "on"
+#   action:
+#     - service: input_boolean.turn_on
+#       target: { entity_id: input_boolean.gardien }

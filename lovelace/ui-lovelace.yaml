@@ -60,6 +60,48 @@ views:
 
       - type: grid
         cards:
+          # ── ᛗ Gardien viking animé (MP4) ──
+          # Place la vidéo dans /config/www/viking/gardien.mp4
+          # et crée le helper input_boolean.gardien (voir custom-cards/gardien.yaml
+          # et automations/gardien.yaml pour le déclenchement automatique).
+          - type: custom:button-card
+            entity: input_boolean.gardien
+            name: ᛗ Gardien
+            icon: mdi:axe
+            aspect_ratio: 1/1
+            custom_fields:
+              video: >
+                [[[
+                  if (entity.state !== 'on') return '';
+                  return `<video
+                    src="/local/viking/gardien.mp4"
+                    autoplay muted playsinline
+                    style="position:absolute; inset:0; width:100%; height:100%;
+                           object-fit:cover; border-radius:18px; z-index:2;">`;
+                ]]]
+            styles:
+              card:
+                - background: linear-gradient(145deg, #2e3238, #1c1e22)
+                - border: 2px solid rgba(201, 162, 39, 0.4)
+                - border-radius: 18px
+                - position: relative
+                - overflow: hidden
+              icon:
+                - color: >
+                    [[[ return entity.state === 'on' ? '#e8862a' : '#c9a227'; ]]]
+                - width: 42px
+                - height: 42px
+              name:
+                - font-size: 14px
+                - letter-spacing: 2px
+                - z-index: 3
+              custom_fields:
+                video:
+                  - display: >
+                      [[[ return entity.state === 'on' ? 'block' : 'none'; ]]]
+            tap_action:
+              action: toggle
+
           # ── Bouclier (alarme) ──
           - type: custom:button-card
             entity: alarm_control_panel.maison

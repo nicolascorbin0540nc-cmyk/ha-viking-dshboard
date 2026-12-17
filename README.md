@@ -68,6 +68,18 @@ Les noms d'entités dans `lovelace/ui-lovelace.yaml` sont des placeholders :
 | `person.nicolas` | tes personnes |
 | `script.veille`, `script.cor_de_guerre` | scènes/scripts |
 
+## Optionnel — Gardien viking animé (MP4)
+
+Le dashboard contient une carte centrale « ᛗ Gardien » qui joue une vidéo dès qu'une interaction survient.
+
+1. Copie ta vidéo dans `/config/www/viking/gardien.mp4`
+2. Crée le helper **Bouton** `input_boolean.gardien` (Paramètres → Entrées)
+3. La carte est déjà dans `lovelace/ui-lovelace.yaml` (vue Salle du Trône) ; le détail est dans `custom-cards/gardien.yaml`
+4. Ajoute `automations/gardien.yaml` (coupe la vidéo après 8 s) via `automation: !include_dirmerge_named automations`
+5. Déclencheurs d'exemple (lumière allumée, arrivée d'une personne, porte ouverte) sont en commentaire dans `automations/gardien.yaml` — décommente ceux que tu veux, ou ajoute `input_boolean.turn_on` sur `input_boolean.gardien` dans le `hold_action` de tes boutons
+
+Variante plein écran avec [browser_mod](https://github.com/thomasloven/hass-browser_mod) (HACS) : voir le commentaire en tête de `custom-cards/gardien.yaml`.
+
 ## Optionnel — polices & fond
 
 - Dépose les polices `Rajdhani`/`Norse Bold` dans `/config/www/fonts/` et ajoute les `@font-face` correspondants via card-mod.
