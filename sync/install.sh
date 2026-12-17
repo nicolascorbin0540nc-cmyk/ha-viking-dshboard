@@ -26,12 +26,10 @@ cp -f "$DIR/themes/viking.yaml"        /config/themes/viking.yaml
 cp -f "$DIR/lovelace/ui-lovelace.yaml" /config/ui-lovelace.yaml
 cp -f "$DIR/automations/gardien.yaml"  /config/automations/gardien.yaml
 
-# 3. Vérifier la vidéo du gardien
-if [ ! -f /config/www/viking/gardien.mp4 ]; then
-  echo ""
-  echo "⚠  Place ta vidéo dans /config/www/viking/gardien.mp4"
-  echo "   (via Samba, Studio Code Server ou File editor)"
-  echo ""
+# 3. Copier la vidéo du gardien (versionnée dans le dépôt)
+if [ -f "$DIR/www/viking/gardien.mp4" ]; then
+  cp -f "$DIR/www/viking/gardien.mp4" /config/www/viking/gardien.mp4
+  echo "→ Vidéo du gardien copiée."
 fi
 
 # 4. Rappels de configuration
