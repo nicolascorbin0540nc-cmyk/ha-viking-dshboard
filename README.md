@@ -41,15 +41,17 @@ cp lovelace/ui-lovelace.yaml /config/ui-lovelace.yaml
 ### 3. configuration.yaml
 
 ```yaml
-homeassistant:
-  themes: !include_dirmerge_named themes
-
 lovelace:
-  mode: yaml
-  filename: ui-lovelace.yaml
+  dashboards:
+    lovelace-viking:
+      mode: yaml
+      title: ᛗ Domus Viking
+      icon: mdi:shield-crown-outline
+      filename: ui-lovelace.yaml
+      show_in_sidebar: true
 ```
 
-Redémarre HA, puis active **Profil → Thème → viking**.
+Le dashboard viking apparaît alors dans la barre latérale sous le nom **ᛗ Domus Viking**, sans toucher à ta vue d'ensemble existante. (Le thème se charge déjà via `frontend: themes: !include_dirmerge_named themes`.)
 
 ## Entités à adapter
 
